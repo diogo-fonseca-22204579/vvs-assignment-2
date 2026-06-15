@@ -51,6 +51,42 @@
             <artifactId>h2</artifactId>
             <scope>runtime</scope>
         </dependency>
+
+        <!-- ===================================================================
+             Test dependencies (VVS Assignment 2).
+             All versions are managed by the spring-boot-starter-parent BOM, so
+             none are pinned here; this keeps them aligned with Spring Boot 3.2.5.
+             =================================================================== -->
+
+        <!-- JUnit 5, Mockito, AssertJ, Hamcrest, JSONPath, Spring Test, MockMvc. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- @WithMockUser and the csrf() request post-processor for MockMvc. -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Local HTTP server used to stub the 3rd-party event APIs (Ticketmaster,
+             SeatGeek, Agenda Cultural) in the discovery integration tests. -->
+        <dependency>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>mockwebserver</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Selenium HtmlUnit WebDriver: pure-Java, headless, no browser binary
+             required. Suitable for the server-side-rendered (no-JS) UI and for CI. -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>htmlunit-driver</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -58,6 +94,28 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+            <!-- Surefire runs the fast unit tests (*Test) in the `test` phase. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+            </plugin>
+
+            <!-- Failsafe runs the integration and end-to-end tests (*IT) in the
+                 `integration-test`/`verify` phases. This keeps the layers of the test
+                 pyramid separate: `mvn test` = unit only, `mvn verify` = everything. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

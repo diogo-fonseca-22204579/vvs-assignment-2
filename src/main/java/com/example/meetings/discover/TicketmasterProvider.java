@@ -25,11 +25,14 @@ public class TicketmasterProvider implements EventProvider {
 
     public TicketmasterProvider(
             @Value("${app.discover.ticketmaster.api-key:}") String apiKey,
-            @Value("${app.discover.ticketmaster.country-code:PT}") String countryCode) {
+            @Value("${app.discover.ticketmaster.country-code:PT}") String countryCode,
+            // Base URL is injectable so integration tests can point it at a local
+            // MockWebServer. Defaults to the real endpoint, so production is unchanged.
+            @Value("${app.discover.ticketmaster.base-url:https://app.ticketmaster.com/discovery/v2}") String baseUrl) {
         this.apiKey = apiKey;
         this.countryCode = countryCode;
         this.http = RestClient.builder()
-                .baseUrl("https://app.ticketmaster.com/discovery/v2")
+                .baseUrl(baseUrl)
                 .build();
     }
 
