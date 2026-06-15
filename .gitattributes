@@ -1,0 +1,11 @@
+# Normalise line endings across platforms.
+* text=auto
+
+# Shell scripts and the Maven wrapper must stay LF so they run on Linux CI runners.
+*.sh    text eol=lf
+mvnw    text eol=lf
+
+# Windows batch / cmd files stay CRLF.
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+mvnw.cmd text eol=crlf
